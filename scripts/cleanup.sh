@@ -11,9 +11,10 @@ if [[ "$addons" == *"$ADDON"* ]]; then
   aws eks delete-addon --cluster-name "$CLUSTER" --addon-name "$ADDON" --region "$REGION"
   aws eks wait addon-deleted --cluster-name "$CLUSTER" --addon-name "$ADDON" --region "$REGION"
 fi
-eksctl delete cluster --name "$CLUSTER" --region "$REGION" --wait
+eksctl delete cluster --nam "$CLUSTER" --region "$REGION" --wait
 aws eks list-clusters --region "$REGION"
 aws cloudformation list-stacks --region "$REGION" --query "StackSummaries[?contains(StackName, 'eksctl-devops-ev3') && StackStatus!='DELETE_COMPLETE'].[StackName,StackStatus]" --output table
-aws ec2 describe-instances --region "$REGION" --filters "Name=tag:eks:cluster-name,Values=$CLUSTER" "Name=instance-state-name,Values=pending,running,stopping,stopped" --query 'Reservations[].Instances[].InstanceId'
+aws ec2 describe-instances --region "$REGION" --filters "Name=tag:eks:cluster-nam,Values=$CLUSTER" "Name=instance-state-name,Values=pending,running,stopping,stopped" --query 'Reservations[].Instances[].InstanceId'
 aws logs describe-log-groups --region "$REGION" --log-group-name-prefix "/aws/containerinsights/$CLUSTER/" --query 'logGroups[].logGroupName'
 echo 'Verifica también EC2 > Load Balancers, EBS y CloudWatch. Los log groups pueden persistir: elimina solo los de este clúster después de guardar evidencia.'
+
