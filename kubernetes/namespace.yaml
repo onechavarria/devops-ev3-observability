@@ -4,3 +4,4 @@ metadata:
   name: microservices-demo
   labels:
     istio-injection: enabled
+invalid_test: [
